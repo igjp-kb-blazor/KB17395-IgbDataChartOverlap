@@ -1,0 +1,55 @@
+﻿<IgbDataChart @ref="Chart"
+              Width="500px"
+              Height="400px">
+
+    <IgbCategoryXAxis Name="xAxis"
+                      DataSource="_data"
+                      Label="@(nameof(DataItem.Label))"
+                      Overlap=".3">
+    </IgbCategoryXAxis>
+
+    <IgbNumericYAxis Name="yAxis"
+                     MinimumValue="0">
+    </IgbNumericYAxis>
+
+    <IgbColumnSeries Name="Series1"
+                     DataSource="_data"
+                     XAxisName="xAxis"
+                     YAxisName="yAxis"
+                     ValueMemberPath="@(nameof(DataItem.Test1))">
+    </IgbColumnSeries>
+
+    <IgbColumnSeries Name="Series2"
+                     DataSource="_data"
+                     XAxisName="xAxis"
+                     YAxisName="yAxis"
+                     ValueMemberPath="@(nameof(DataItem.Test2))">
+    </IgbColumnSeries>
+
+    <IgbColumnSeries Name="Series3"
+                     DataSource="_data"
+                     XAxisName="xAxis"
+                     YAxisName="yAxis"
+                     ValueMemberPath="@(nameof(DataItem.Test3))">
+    </IgbColumnSeries>
+
+</IgbDataChart>
+
+@code {
+    private IgbDataChart? Chart;
+
+    private List<DataItem> _data = new List<DataItem> {
+        new() { Label = "Item 1", Test1 = 19, Test2 = 14, Test3 = 4 },
+        new() { Label = "Item 2", Test1 = 12, Test2 = 8, Test3 = 5 },
+        new() { Label = "Item 3", Test1 = 22, Test2 = 5, Test3 = 4 },
+        new() { Label = "Item 4", Test1 = 19, Test2 = 14, Test3 = 10 },
+    };
+
+    public class DataItem
+    {
+        public string? Label { get; set; }
+        public int? Test1 { get; set; }
+        public int? Test2 { get; set; }
+        public int? Test3 { get; set; }
+    }
+}
